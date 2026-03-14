@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOP - Sistema Operacional Pessoal</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --green: #00ff88;
+      --dark: #0a0a0f;
+      --dark2: #12121a;
+      --dark3: #1a1a2e;
+      --card: #16213e;
+      --text: #e0e0e0;
+      --muted: #888;
+      --yellow: #ffd700;
+      --blue: #00b4d8;
+      --purple: #7c3aed;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(10,10,15,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,255,136,0.1);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 1.2rem; font-weight: 700; color: var(--green);
+    }
+    .nav-logo span { font-size: 1.6rem; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.9rem; transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta {
+      background: var(--green); color: var(--dark);
+      padding: 8px 20px; border-radius: 8px;
+      font-weight: 700; text-decoration: none;
+      font-size: 0.9rem; transition: opacity 0.3s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 100px 2rem 4rem;
+      position: relative;
+      background: radial-gradient(ellipse at center, rgba(0,255,136,0.05) 0%, transparent 70%);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0,255,136,0.1);
+      border: 1px solid rgba(0,255,136,0.3);
+      color: var(--green);
+      padding: 6px 16px; border-radius: 20px;
+      font-size: 0.8rem; font-weight: 600;
+      margin-bottom: 1.5rem; letter-spacing: 1px;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900; line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 .highlight { color: var(--green); }
+    .hero p {
+      font-size: 1.2rem; color: var(--muted);
+      max-width: 600px; margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+    .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--green); color: var(--dark);
+      padding: 14px 32px; border-radius: 10px;
+      font-weight: 700; text-decoration: none;
+      font-size: 1rem; transition: transform 0.2s, opacity 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid rgba(0,255,136,0.4);
+      color: var(--green);
+      padding: 14px 32px; border-radius: 10px;
+      font-weight: 600; text-decoration: none;
+      font-size: 1rem; transition: all 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(0,255,136,0.05); }
+    /* STATS */
+    .stats {
+      display: flex; justify-content: center;
+      gap: 3rem; flex-wrap: wrap;
+      padding: 3rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 2.5rem; font-weight: 900; color: var(--green); }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+    /* FEATURES */
+    .section {
+      padding: 6rem 2rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .section-label {
+      text-align: center; color: var(--green);
+      font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .section h2 {
+      text-align: center; font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800; margin-bottom: 1rem;
+    }
+    .section-sub {
+      text-align: center; color: var(--muted);
+      max-width: 500px; margin: 0 auto 4rem;
+      line-height: 1.7;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px; padding: 2rem;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,255,136,0.2);
+    }
+    .feature-icon {
+      font-size: 2.5rem; margin-bottom: 1rem;
+    }
+    .feature-card h3 {
+      font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .feature-card p {
+      color: var(--muted); font-size: 0.9rem; line-height: 1.6;
+    }
+    /* DASHBOARD PREVIEW */
+    .preview-section {
+      background: var(--dark2);
+      padding: 6rem 2rem;
+    }
+    .preview-inner { max-width: 1100px; margin: 0 auto; }
+    .preview-mockup {
+      background: var(--dark3);
+      border: 1px solid rgba(0,255,136,0.15);
+      border-radius: 20px; padding: 2rem;
+      margin-top: 3rem;
+    }
+    .mockup-topbar {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 1.5rem;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.red { background: #ff5f57; }
+    .dot.yellow { background: #ffbd2e; }
+    .dot.green { background: #28c840; }
+    .mockup-title { margin-left: 1rem; font-size: 0.85rem; color: var(--muted); }
+    .mockup-content {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 1.5rem;
+    }
+    .mockup-sidebar {
+      background: rgba(0,0,0,0.3);
+      border-radius: 12px; padding: 1rem;
+    }
+    .sidebar-logo {
+      font-weight: 800; color: var(--green);
+      font-size: 1.1rem; margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .sidebar-item {
+      padding: 8px 12px; border-radius: 8px;
+      font-size: 0.85rem; color: var(--muted);
+      margin-bottom: 4px; cursor: default;
+      transition: all 0.2s;
+    }
+    .sidebar-item.active {
+      background: rgba(0,255,136,0.1);
+      color: var(--green);
+    }
+    .mockup-main { display: flex; flex-direction: column; gap: 1rem; }
+    .mock-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .mock-card {
+      background: rgba(0,0,0,0.3);
+      border-radius: 10px; padding: 1rem;
+      text-align: center;
+    }
+    .mock-card .val {
+      font-size: 1.5rem; font-weight: 800;
+      color: var(--green);
+    }
+    .mock-card .lbl {
+      font-size: 0.7rem; color: var(--muted); margin-top: 2px;
+    }
+    .mock-bar {
+      background: rgba(0,0,0,0.3);
+      border-radius: 10px; padding: 1rem;
+    }
+    .bar-label {
+      display: flex; justify-content: space-between;
+      font-size: 0.8rem; margin-bottom: 6px;
+    }
+    .bar-track {
+      background: rgba(255,255,255,0.08);
+      border-radius: 4px; height: 6px; overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 4px; }
+    /* HOW IT WORKS */
+    .how-section {
+      padding: 6rem 2rem;
+      max-width: 900px; margin: 0 auto;
+    }
+    .steps {
+      display: flex; flex-direction: column; gap: 2rem;
+      margin-top: 3rem; position: relative;
+    }
+    .step {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+    }
+    .step-num {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(0,255,136,0.1);
+      border: 2px solid var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: var(--green);
+      flex-shrink: 0; font-size: 1.1rem;
+    }
+    .step-content h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .step-content p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+    /* MODULES */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+    .module-chip {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px; padding: 1.2rem 1rem;
+      text-align: center; font-size: 0.95rem;
+      font-weight: 600; transition: all 0.2s;
+      cursor: default;
+    }
+    .module-chip:hover {
+      border-color: rgba(0,255,136,0.3);
+      background: rgba(0,255,136,0.05);
+    }
+    .module-chip .icon { font-size: 1.8rem; margin-bottom: 6px; display: block; }
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(135deg, rgba(0,255,136,0.08) 0%, rgba(124,58,237,0.08) 100%);
+      border-top: 1px solid rgba(0,255,136,0.1);
+      border-bottom: 1px solid rgba(0,255,136,0.1);
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+    .cta-section h2 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; margin-bottom: 1rem; }
+    .cta-section p { color: var(--muted); max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.7; }
+    /* FOOTER */
+    footer {
+      padding: 3rem 2rem;
+      text-align: center;
+      color: var(--muted); font-size: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    footer .footer-logo {
+      font-size: 1.2rem; font-weight: 800;
+      color: var(--green); margin-bottom: 1rem;
+    }
+    /* ANIMATIONS */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero > * { animation: fadeInUp 0.6s ease forwards; }
+    .hero-badge { animation-delay: 0.1s; }
+    .hero h1 { animation-delay: 0.2s; }
+    .hero p { animation-delay: 0.3s; }
+    .hero-buttons { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>⚡</span> SOP</div>
+  <ul class="nav-links">
+    <li><a href="#features">Recursos</a></li>
+    <li><a href="#modules">Módulos</a></li>
+    <li><a href="#how">Como Funciona</a></li>
+  </ul>
+  <a href="https://utopian-personal-os-life.base44.app" class="nav-cta" target="_blank">Acessar Sistema</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-badge">✦ VERSÃO 1.0 — SISTEMA OPERACIONAL PESSOAL</div>
+    <h1>Gerencie sua vida<br>como um <span class="highlight">Sistema</span></h1>
+    <p>O SOP é um painel completo para gerenciar hábitos, finanças, metas, tarefas e muito mais — com gamificação, IA integrada e relatórios em tempo real.</p>
+    <div class="hero-buttons">
+      <a href="https://utopian-personal-os-life.base44.app" class="btn-primary" target="_blank">🚀 Acessar Agora</a>
+      <a href="#features" class="btn-secondary">Ver Recursos →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">13+</div>
+    <div class="stat-label">Módulos Integrados</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">360°</div>
+    <div class="stat-label">Visão da Sua Vida</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">IA</div>
+    <div class="stat-label">Assistente LOHAN</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">XP</div>
+    <div class="stat-label">Sistema de Gamificação</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div id="features">
+  <div class="section">
+    <div class="section-label">Recursos</div>
+    <h2>Tudo em um só lugar</h2>
+    <p class="section-sub">O SOP integra todas as áreas da sua vida em um painel inteligente e gamificado.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>LOHAN IA</h3>
+        <p>Assistente de inteligência artificial integrado. Digite qualquer coisa — gastos, hábitos, metas — e a IA processa tudo para você.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎮</div>
+        <h3>Gamificação Total</h3>
+        <p>Ganhe XP ao completar hábitos e tarefas. Suba de nível, desbloqueie conquistas e evolua seu personagem: Guerreiro, Lendário e mais.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Score LOHAN</h3>
+        <p>Um índice único que mede sua energia, execução e direção. Saiba exatamente como está seu desempenho hoje.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Controle Financeiro</h3>
+        <p>Monitore seu saldo mensal, gastos, assinaturas e investimentos. Visão clara das suas finanças em tempo real.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔥</div>
+        <h3>Hábitos & Streak</h3>
+        <p>Crie hábitos poderosos e mantenha seu streak. O sistema acompanha sua consistência e recompensa cada dia de progresso.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Metas & Decisões</h3>
+        <p>Defina metas claras e registre decisões importantes. Acompanhe seu progresso com métricas visuais e relatórios.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD PREVIEW -->
+<div class="preview-section">
+  <div class="preview-inner">
+    <div class="section-label" style="text-align:center">Preview</div>
+    <h2 style="text-align:center;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;margin-bottom:1rem">Seu painel de controle</h2>
+    <p style="text-align:center;color:var(--muted);max-width:500px;margin:0 auto">Uma visão real do Dashboard do SOP com todos os seus indicadores.</p>
+    <div class="preview-mockup">
+      <div class="mockup-topbar">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+        <span class="mockup-title">SOP — Sistema Operacional Pessoal</span>
+      </div>
+      <div class="mockup-content">
+        <div class="mockup-sidebar">
+          <div class="sidebar-logo">⚡ SOP</div>
+          <div class="sidebar-item active">📊 Dashboard</div>
+          <div class="sidebar-item">🔥 Hábitos</div>
+          <div class="sidebar-item">✅ Tarefas</div>
+          <div class="sidebar-item">🎯 Metas</div>
+          <div class="sidebar-item">🏋️ Academia</div>
+          <div class="sidebar-item">🍎 Nutrição</div>
+          <div class="sidebar-item">📚 Leitura</div>
+          <div class="sidebar-item">🏆 Conquistas</div>
+          <div class="sidebar-item">💰 Finanças</div>
+        </div>
+        <div class="mockup-main">
+          <div class="mock-row">
+            <div class="mock-card"><div class="val" style="color:#ffd700">55</div><div class="lbl">Score LOHAN</div></div>
+            <div class="mock-card"><div class="val" style="color:#f59e0b">50%</div><div class="lbl">Energia</div></div>
+            <div class="mock-card"><div class="val" style="color:#ef4444">0%</div><div class="lbl">Execução</div></div>
+            <div class="mock-card"><div class="val" style="color:#00ff88">70%</div><div class="lbl">Direção</div></div>
+          </div>
+          <div class="mock-row" style="grid-template-columns: 1fr 1fr;">
+            <div class="mock-card">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+                <span style="background:#00ff88;color:#000;width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.9rem">5</span>
+                <div><div style="font-weight:700">Guerreiro</div><div style="font-size:0.7rem;color:var(--muted)">Nível Atual</div></div>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--green)"></div></div>
+              <div style="font-size:0.7rem;color:var(--muted);margin-top:4px">140 / 450 XP</div>
+            </div>
+            <div class="mock-card">
+              <div style="font-size:0.7rem;color:var(--muted);margin-bottom:4px">Saldo do Mês</div>
+              <div style="font-size:1.4rem;font-weight:900;color:#00ff88">R$ 5.595</div>
+              <div style="font-size:0.7rem;color:var(--muted)">↑ R$800 / ↓ R$205</div>
+            </div>
+          </div>
+          <div class="mock-bar">
+            <div class="bar-label"><span>Progresso Geral</span><span style="color:var(--muted)">0%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--green)"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULES -->
+<div id="modules">
+  <div class="section">
+    <div class="section-label">Módulos</div>
+    <h2>13 módulos integrados</h2>
+    <p class="section-sub">Cada área da sua vida tem um módulo dedicado, todos conectados no mesmo sistema.</p>
+    <div class="modules-grid">
+      <div class="module-chip"><span class="icon">📊</span>Dashboard</div>
+      <div class="module-chip"><span class="icon">🔥</span>Hábitos</div>
+      <div class="module-chip"><span class="icon">✅</span>Tarefas</div>
+      <div class="module-chip"><span class="icon">🎯</span>Metas</div>
+      <div class="module-chip"><span class="icon">🏋️</span>Academia</div>
+      <div class="module-chip"><span class="icon">🍎</span>Nutrição</div>
+      <div class="module-chip"><span class="icon">📚</span>Leitura</div>
+      <div class="module-chip"><span class="icon">🏆</span>Conquistas</div>
+      <div class="module-chip"><span class="icon">💰</span>Finanças</div>
+      <div class="module-chip"><span class="icon">💳</span>Assinaturas</div>
+      <div class="module-chip"><span class="icon">⚖️</span>Decisões</div>
+      <div class="module-chip"><span class="icon">🔑</span>Logins</div>
+      <div class="module-chip"><span class="icon">👤</span>Conta</div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div id="how" style="background:var(--dark2)">
+  <div class="how-section" style="max-width:900px;margin:0 auto">
+    <div class="section-label" style="text-align:center">Como Funciona</div>
+    <h2 style="text-align:center;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;margin-bottom:1rem">Simples e poderoso</h2>
+    <p class="section-sub" style="text-align:center;color:var(--muted);max-width:500px;margin:0 auto 3rem">Em poucos passos você já tem seu sistema operacional pessoal funcionando.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Acesse o sistema</h3>
+          <p>Entre no SOP pelo link e faça seu check-in diário. O sistema pergunta sobre seu sono, energia e disposição para calibrar seu Score LOHAN.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Configure seus módulos</h3>
+          <p>Cadastre seus hábitos, metas financeiras, planos de leitura e treinos. Cada módulo se integra automaticamente ao Dashboard principal.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Use a IA LOHAN</h3>
+          <p>Digite qualquer comando em linguagem natural: "100 luz", "academia todo dia", "quanto gastei?" — a IA processa e registra tudo automaticamente.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Evolua e suba de nível</h3>
+          <p>A cada hábito completado, tarefa concluída e meta atingida, você ganha XP e sobe de nível. De Guerreiro a Lendário, sua evolução fica visível.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Pronto para operar<br>sua vida no <span style="color:var(--green)">nível máximo?</span></h2>
+  <p>Acesse agora e comece a transformar sua rotina com o Sistema Operacional Pessoal.</p>
+  <a href="https://utopian-personal-os-life.base44.app" class="btn-primary" target="_blank">⚡ Acessar o SOP Agora</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">⚡ SOP</div>
+  <p>Sistema Operacional Pessoal — Versão 1.0</p>
+  <p style="margin-top:8px">Desenvolvido por Yur1Lohan &middot; Powered by Base44</p>
+</footer>
+
+</body>
+  </html>
